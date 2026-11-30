@@ -30,6 +30,7 @@
   "moonfragments.configuration.villagerEquipment": "Villager Equipment",
   "moonfragments.configuration.mobSpawnEquipment": "Mob Spawn Equipment",
   "item.moonfragments.moon_fragment": "Moon Fragment",
+  "block.moonfragments.moon_fragment_block": "Block of Moon Fragment",
   "item.moonfragments.moon_fragment_sword": "Moon Fragment Sword",
   "item.moonfragments.moon_fragment_spear": "Moon Fragment Spear",
   "item.moonfragments.moon_fragment_shovel": "Moon Fragment Shovel",

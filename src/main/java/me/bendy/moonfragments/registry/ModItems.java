@@ -10,6 +10,7 @@ import java.util.function.UnaryOperator;
 import me.bendy.moonfragments.MoonFragments;
 
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
@@ -27,6 +28,8 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MoonFragments.MODID);
 
     public static final DeferredItem<Item> MOON_FRAGMENT = item("moon_fragment", p -> p);
+    public static final DeferredItem<BlockItem> MOON_FRAGMENT_BLOCK = ITEMS.registerSimpleBlockItem("moon_fragment_block",
+            ModBlocks.MOON_FRAGMENT_BLOCK, Item.Properties::fireResistant);
 
     // Tools and weapons
     public static final DeferredItem<Item> MOON_FRAGMENT_SWORD = item("moon_fragment_sword",
@@ -56,7 +59,7 @@ public final class ModItems {
 
     /** Creative tab order. */
     public static List<DeferredItem<? extends Item>> all() {
-        return List.of(MOON_FRAGMENT,
+        return List.of(MOON_FRAGMENT, MOON_FRAGMENT_BLOCK,
                 MOON_FRAGMENT_SWORD, MOON_FRAGMENT_SPEAR, MOON_FRAGMENT_SHOVEL, MOON_FRAGMENT_PICKAXE, MOON_FRAGMENT_AXE, MOON_FRAGMENT_HOE,
                 MOON_FRAGMENT_HELMET, MOON_FRAGMENT_CHESTPLATE, MOON_FRAGMENT_LEGGINGS, MOON_FRAGMENT_DRESS, MOON_FRAGMENT_SKIRT, MOON_FRAGMENT_BOOTS);
     }

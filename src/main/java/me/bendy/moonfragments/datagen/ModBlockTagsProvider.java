@@ -3,6 +3,7 @@ package me.bendy.moonfragments.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import me.bendy.moonfragments.MoonFragments;
+import me.bendy.moonfragments.registry.ModBlocks;
 import me.bendy.moonfragments.spawn.MoonFragmentSpawner;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -27,5 +28,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.SNOW_BLOCK, Blocks.PACKED_ICE, Blocks.BLUE_ICE,
                         Blocks.SANDSTONE, Blocks.RED_SANDSTONE, Blocks.COARSE_DIRT, Blocks.SUSPICIOUS_SAND,
                         Blocks.SUSPICIOUS_GRAVEL, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.OBSIDIAN);
+
+        // Storage block: tagged like the block of iron.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.MOON_FRAGMENT_BLOCK.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.MOON_FRAGMENT_BLOCK.get());
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.MOON_FRAGMENT_BLOCK.get());
     }
 }

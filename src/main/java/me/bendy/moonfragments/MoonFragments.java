@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import me.bendy.moonfragments.data.SizeEnchantmentPack;
 import me.bendy.moonfragments.registry.ModAttachments;
+import me.bendy.moonfragments.registry.ModBlocks;
 import me.bendy.moonfragments.registry.ModCreativeTabs;
 import me.bendy.moonfragments.registry.ModEntities;
 import me.bendy.moonfragments.registry.ModItems;
@@ -20,6 +21,7 @@ public class MoonFragments {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MoonFragments(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModEntities.register(modEventBus);
         ModAttachments.register(modEventBus);

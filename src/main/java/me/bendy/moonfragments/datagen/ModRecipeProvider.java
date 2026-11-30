@@ -2,6 +2,7 @@ package me.bendy.moonfragments.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import me.bendy.moonfragments.MoonFragments;
 import me.bendy.moonfragments.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -39,6 +40,12 @@ public class ModRecipeProvider extends RecipeProvider {
         armor(ModItems.MOON_FRAGMENT_DRESS.get(), " X ", "XXX", "XXX");
         armor(ModItems.MOON_FRAGMENT_SKIRT.get(), "XXX", "XXX", " X ");
         armor(ModItems.MOON_FRAGMENT_BOOTS.get(), "X X", "X X");
+
+        // Storage block, like iron: 9 fragments <-> 1 block. Names are given in full because vanilla's defaults
+        // would land in the minecraft namespace.
+        nineBlockStorageRecipes(RecipeCategory.MISC, fragment(), RecipeCategory.BUILDING_BLOCKS, ModItems.MOON_FRAGMENT_BLOCK.get(),
+                MoonFragments.MODID + ":moon_fragment_block", null,
+                MoonFragments.MODID + ":moon_fragment_from_moon_fragment_block", null);
     }
 
     private void tool(Item result, RecipeCategory category, String... pattern) {

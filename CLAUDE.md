@@ -46,10 +46,11 @@ This workstation's system `JAVA_HOME` is **Java 8**. Never change the system JAV
   - Where they appear is configurable per spot in `moonfragments-common.toml` (enchanting table, random loot, librarian books, villager armor, mob spawn armor). The enchanting table and villager armor default to off; the rest default to on. They join those vanilla tags via `#minecraft:non_treasure`. `SizeEnchantmentPack` is a hidden, always-on, in-memory data pack that writes `remove` entries for disabled spots, so `/reload` applies changes. COMMON, not SERVER: tags build before the server config loads.
   - **No mixins.** Use events and data packs; a mixin is a last resort and needs the user's OK first.
 - **Lighting (#3):** LambDynamicLights as an optional client dependency, never bundled (its license forbids it). JSON in `assets/moonfragments/dynamiclights/`:
-  - Item files: fragment 12, gear 9. These cover held items, dropped items and item frames.
+  - Item files: fragment 12, gear 9, fragment block 15. These cover held items, dropped items and item frames.
   - Entity files: falling fragment 15, and worn armor 7 per slot via `equipment` predicates on players, armor stands and armor-wearing mobs.
   - Dev runs load it via `localRuntime` from Modrinth maven; the version is `lambdynamiclights_version` in gradle.properties.
   - The fragment item model is also full-bright (`light_emission`).
+- **Fragment block:** `moon_fragment_block` is a storage block like iron's (9 fragments ↔ 1 block, iron hardness, stone pickaxe, beacon base). It glows both ways: block light level 15, and a full-bright model (`light_emission` 15, no ambient occlusion).
 
 ## Art, models & sounds
 

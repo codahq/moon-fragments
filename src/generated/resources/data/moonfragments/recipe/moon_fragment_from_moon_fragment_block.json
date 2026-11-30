@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "moonfragments:moon_fragment_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "moonfragments:moon_fragment"
+  }
+}
