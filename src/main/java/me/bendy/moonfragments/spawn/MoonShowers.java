@@ -125,6 +125,14 @@ public final class MoonShowers {
         }
     }
 
+    /**
+     * Ends every shower in this level, running or still scheduled. Called when enough players sleep to skip the night,
+     * so a shower never carries on into the morning. The night's roll stays used, so no new shower starts that night.
+     */
+    public static void cancelAll(ServerLevel level) {
+        level.getData(ModAttachments.SHOWER_STATE).showers.clear();
+    }
+
     /** A natural shower's size: between the configured min and max fragments. */
     public static int randomCount(RandomSource random) {
         int min = Config.SHOWER_MIN_FRAGMENTS.getAsInt();
