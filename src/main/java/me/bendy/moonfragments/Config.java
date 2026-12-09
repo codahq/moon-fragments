@@ -28,12 +28,12 @@ public final class Config {
         BUILDER.comment("Nightly moon fragment falls near each player.").push("spawning");
     }
 
-    public static final ModConfigSpec.DoubleValue FRAGMENTS_PER_NIGHT = BUILDER
+    public static final ModConfigSpec.DoubleValue CHANCE_PER_NIGHT = BUILDER
             .comment("0.5 = about a 50% chance each night for 1 fragment to fall per player")
-            .defineInRange("fragmentsPerNight", 0.5, 0.0, 100.0);
+            .defineInRange("chancePerNight", 0.5, 0.0, 100.0);
 
     public static final ModConfigSpec.IntValue MIN_SPAWN_DISTANCE = BUILDER
-            .comment("Minimum horizontal distance from the player. Keep it above 15 so the beacon shows before the fragment is revealed.")
+            .comment("Minimum horizontal distance from the player.")
             .defineInRange("minDistance", 24, 0, 256);
 
     public static final ModConfigSpec.IntValue MAX_SPAWN_DISTANCE = BUILDER
@@ -47,19 +47,19 @@ public final class Config {
 
     public static final ModConfigSpec.DoubleValue SHOWER_CHANCE_PER_NIGHT = BUILDER
             .comment("0.05 = about a 5% chance of a shower each night")
-            .defineInRange("chancePerNight", 0.05, 0.0, 1.0);
+            .defineInRange("showerChancePerNight", 0.05, 0.0, 1.0);
 
     public static final ModConfigSpec.IntValue SHOWER_MIN_FRAGMENTS = BUILDER
             .comment("Fewest fragments in a shower.")
-            .defineInRange("minFragments", 15, 1, 200);
+            .defineInRange("showerMinFragments", 15, 1, 200);
 
     public static final ModConfigSpec.IntValue SHOWER_MAX_FRAGMENTS = BUILDER
             .comment("Most fragments in a shower.")
-            .defineInRange("maxFragments", 20, 1, 200);
+            .defineInRange("showerMaxFragments", 20, 1, 200);
 
     public static final ModConfigSpec.BooleanValue SHOWER_ANNOUNCE = BUILDER
             .comment("Show a chat message to players in the dimension when a shower begins.")
-            .define("announce", true);
+            .define("showerAnounce", true);
 
     static {
         BUILDER.pop();

@@ -36,7 +36,7 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 /**
  * Where and when moon fragments fall (issue #1).
  * <p>
- * Each player at night rolls a small chance every tick, tuned so the average is {@code fragmentsPerNight} per player per
+ * Each player at night rolls a small chance every tick, tuned so the average is {@code chancePerNight} per player per
  * night. It's stateless, so a lucky night can exceed the average.
  */
 public final class MoonFragmentSpawner {
@@ -61,7 +61,7 @@ public final class MoonFragmentSpawner {
         if (!canFallIn(level) || !MoonTime.isNight(level)) {
             return;
         }
-        double chancePerTick = Config.FRAGMENTS_PER_NIGHT.get() / MoonTime.NIGHT_LENGTH;
+        double chancePerTick = Config.CHANCE_PER_NIGHT.get() / MoonTime.NIGHT_LENGTH;
         for (ServerPlayer player : level.players()) { // spawning adds entities, never players, so no copy needed
             if (!player.isSpectator() && level.random.nextDouble() < chancePerTick) {
                 spawnNear(level, player.blockPosition(), level.random);
