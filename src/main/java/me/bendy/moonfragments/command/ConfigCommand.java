@@ -1,9 +1,9 @@
 package me.bendy.moonfragments.command;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 import me.bendy.moonfragments.CommonConfig;
 import me.bendy.moonfragments.Config;
@@ -24,28 +24,21 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * {@code /moonfragments config}: lists every setting in {@code moonfragments-server.toml} and
  * {@code moonfragments-common.toml}.<br>
- * {@code /moonfragments config <section> <key>}: shows one setting, its default and range.<br>
- * {@code /moonfragments config <section> <key> <value|default>}: changes it and saves the file.
+ * {@code /moonfragments config <setting>}: shows one setting, its default and range.<br>
+ * {@code /moonfragments config <setting> <value|default>}: changes it and saves the file.
  *
- * <p>The subcommands are built from the config specs, so new options get them automatically. Server settings apply
- * at once; common settings shape tags, so they apply after {@code /reload}. Needs permission level 3 (admin).
+ * <p>A setting is named by its key alone (e.g. {@code explosionPower}); the file's sections are not part of the
+ * command, so every key must be unique across both files. The subcommands are built from the config specs, so new
+ * options get them automatically. Server settings apply at once; common settings shape tags, so they apply after
+ * {@code /reload}. Needs permission level 3 (admin).
  */
 final class ConfigCommand {
     /** One option: its value, the spec that saves it, and whether it only applies after {@code /reload}. */
     private record Setting(ModConfigSpec spec, ModConfigSpec.ConfigValue<?> value, boolean needsReload,
             ArgumentType<?> argument, Class<?> type) {
-        String section() {
-            List<String> path = value.getPath();
-            return String.join(".", path.subList(0, path.size() - 1));
-        }
-
-        String key() {
+        String name() {
             List<String> path = value.getPath();
             return path.get(path.size() - 1);
-        }
-
-        String name() {
-            return String.join(".", value.getPath());
         }
     }
 
@@ -57,16 +50,19 @@ final class ConfigCommand {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("config")
                 .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                 .executes(ctx -> list(ctx.getSource(), settings));
-        Map<String, LiteralArgumentBuilder<CommandSourceStack>> sections = new LinkedHashMap<>();
+        Set<String> names = new HashSet<>();
         for (Setting setting : settings) {
-            sections.computeIfAbsent(setting.section(), Commands::literal).then(Commands.literal(setting.key())
+            if (!names.add(setting.name())) {
+                throw new IllegalStateException("Two config settings share the name '" + setting.name()
+                        + "'. Setting names must be unique across moonfragments-server.toml and moonfragments-common.toml.");
+            }
+            root.then(Commands.literal(setting.name())
                     .executes(ctx -> show(ctx.getSource(), setting))
                     .then(Commands.literal("default")
                             .executes(ctx -> set(ctx.getSource(), setting, setting.value().getDefault())))
                     .then(Commands.argument("value", setting.argument())
                             .executes(ctx -> set(ctx.getSource(), setting, ctx.getArgument("value", setting.type())))));
         }
-        sections.values().forEach(root::then);
         return root;
     }
 
