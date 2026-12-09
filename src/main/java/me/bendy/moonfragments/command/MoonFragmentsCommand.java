@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * {@code /moonfragments call}: a fragment falls near you, following the normal landing rules.<br>
  * {@code /moonfragments call <x> <z>}: a fragment falls exactly on that column, ignoring the rules.<br>
  * {@code /moonfragments shower [count] [seconds]}: a shower centred on you (see {@link #shower(CommandSourceStack, int, int)}).
+ * {@code /moonfragments config ...}: view and change the config files (see {@link ConfigCommand}; admin only).<br>
  * Works at any time of day. Needs permission level 2 (gamemaster).
  */
 public final class MoonFragmentsCommand {
@@ -53,7 +54,8 @@ public final class MoonFragmentsCommand {
                                 })
                                 .then(Commands.argument("seconds", IntegerArgumentType.integer(1, MoonShowers.MAX_DURATION_SECONDS))
                                         .executes(ctx -> shower(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "count"),
-                                                IntegerArgumentType.getInteger(ctx, "seconds") * 20))))));
+                                                IntegerArgumentType.getInteger(ctx, "seconds") * 20)))))
+                .then(ConfigCommand.build()));
     }
 
     /** {@code /moonfragments shower}: a natural shower (configured size, 1–4 s apart), centred on the caller. */
