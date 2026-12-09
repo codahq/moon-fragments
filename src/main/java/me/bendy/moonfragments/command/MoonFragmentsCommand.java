@@ -21,15 +21,15 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * {@code /moonfragments call}: a fragment falls near you, following the normal landing rules.<br>
- * {@code /moonfragments call <x> <z>}: a fragment falls exactly on that column, ignoring the rules.<br>
- * {@code /moonfragments shower [count] [seconds]}: a shower centred on you (see {@link #shower(CommandSourceStack, int, int)}).
+ * {@code /moonfragments summon}: a fragment falls near you, following the normal landing rules.<br>
+ * {@code /moonfragments summon <x> <z>}: a fragment falls exactly on that column, ignoring the rules.<br>
+ * {@code /moonfragments shower [count] [seconds]}: a shower centred on you (see {@link #shower(CommandSourceStack, int, int)}).<br>
  * {@code /moonfragments config ...}: view and change the config files (see {@link ConfigCommand}; admin only).<br>
  * Works at any time of day. Needs permission level 2 (gamemaster).
  */
 public final class MoonFragmentsCommand {
     private static final SimpleCommandExceptionType NO_SPOT = new SimpleCommandExceptionType(
-            Component.translatable("commands.moonfragments.call.no_spot"));
+            Component.translatable("commands.moonfragments.summon.no_spot"));
     private static final SimpleCommandExceptionType NO_PLAYERS = new SimpleCommandExceptionType(
             Component.translatable("commands.moonfragments.shower.no_players"));
     private static final Dynamic3CommandExceptionType TOO_FAST = new Dynamic3CommandExceptionType(
@@ -38,10 +38,10 @@ public final class MoonFragmentsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("moonfragments")
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("call")
-                        .executes(ctx -> callNearPlayer(ctx.getSource()))
+                .then(Commands.literal("summon")
+                        .executes(ctx -> summonNearPlayer(ctx.getSource()))
                         .then(Commands.argument("pos", ColumnPosArgument.columnPos())
-                                .executes(ctx -> callAt(ctx.getSource(), ColumnPosArgument.getColumnPos(ctx, "pos")))))
+                                .executes(ctx -> summonAt(ctx.getSource(), ColumnPosArgument.getColumnPos(ctx, "pos")))))
                 .then(Commands.literal("shower")
                         .executes(ctx -> shower(ctx.getSource()))
                         .then(Commands.argument("count", IntegerArgumentType.integer(1, MoonShowers.MAX_FRAGMENTS))
@@ -95,7 +95,7 @@ public final class MoonFragmentsCommand {
         return seconds == Math.floor(seconds) ? Integer.toString((int) seconds) : Float.toString(seconds);
     }
 
-    private static int callNearPlayer(CommandSourceStack source) throws CommandSyntaxException {
+    private static int summonNearPlayer(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         ServerLevel level = source.getLevel();
         FallingMoonFragment fragment = MoonFragmentSpawner.spawnNear(level, player.blockPosition(), level.random);
@@ -106,7 +106,7 @@ public final class MoonFragmentsCommand {
         return 1;
     }
 
-    private static int callAt(CommandSourceStack source, ColumnPos column) throws CommandSyntaxException {
+    private static int summonAt(CommandSourceStack source, ColumnPos column) throws CommandSyntaxException {
         ServerLevel level = source.getLevel();
         BlockPos probe = new BlockPos(column.x(), level.getSeaLevel(), column.z());
         boolean ticking = level.isLoaded(probe) && level.isPositionEntityTicking(probe);
@@ -125,7 +125,7 @@ public final class MoonFragmentsCommand {
 
     private static void report(CommandSourceStack source, FallingMoonFragment fragment) {
         BlockPos pos = fragment.blockPosition();
-        source.sendSuccess(() -> Component.translatable("commands.moonfragments.call.success", pos.getX(), pos.getZ()), true);
+        source.sendSuccess(() -> Component.translatable("commands.moonfragments.summon.success", pos.getX(), pos.getZ()), true);
     }
 
     private MoonFragmentsCommand() {
